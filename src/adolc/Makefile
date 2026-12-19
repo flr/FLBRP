@@ -1,25 +1,12 @@
+# Portable (POSIX) Makefile for the bundled ADOL-C sources.
+# Called from ../Makevars, which passes CC, CXX, CFLAGS, CXXFLAGS, CPICFLAGS,
+# CXXPICFLAGS and R_INCLUDE_DIR from R's Makeconf. No GNU make extensions here
+# (no :=, +=, ifeq/ifneq, $(shell), pattern rules): R CMD check warns about them.
 
-# Compute package root from relative path
-PKG_ROOT := $(abspath $(CURDIR)/../..)
-HEADERS = -I$(PKG_ROOT)/inst/include -I$(CURDIR)
+HEADERS = -I"$(R_INCLUDE_DIR)" -I../../inst/include -I.
 
-# Set defaults for compilers if not provided by R build system
-CC ?= gcc
-CXX ?= g++
-AR ?= ar
-RANLIB ?= ranlib
-
-ifeq ($(OS),Windows_NT)
-  CC  := gcc
-  CXX := g++
-  AR  := ar
-  RANLIB := ranlib
-endif
-
-CXX_STD=CXX17
-
-ADOLC_CXXFLAGS= -DHAVE_MALLOC=1 -DHAVE_REALLOC=1 -DADOLC_VERSION=1 -DADOLC_SUBVERSION=9 -DADOLC_PATCHLEVEL=0 -DADOLC_USE_CALLOC=1
-ADOLC_CFLAGS= -DHAVE_MALLOC=1 -DHAVE_REALLOC=1 -DADOLC_VERSION=1 -DADOLC_SUBVERSION=9 -DADOLC_PATCHLEVEL=0 -DADOLC_USE_CALLOC=1
+ADOLC_CXXFLAGS = -DHAVE_MALLOC=1 -DHAVE_REALLOC=1 -DADOLC_VERSION=1 -DADOLC_SUBVERSION=9 -DADOLC_PATCHLEVEL=0 -DADOLC_USE_CALLOC=1
+ADOLC_CFLAGS = -DHAVE_MALLOC=1 -DHAVE_REALLOC=1 -DADOLC_VERSION=1 -DADOLC_SUBVERSION=9 -DADOLC_PATCHLEVEL=0 -DADOLC_USE_CALLOC=1
 
 # List and order of files from ADOLC Makefile
 ADCOBJS= adalloc.o rpl_malloc.o adouble.o \
@@ -34,22 +21,17 @@ ADCOBJS= adalloc.o rpl_malloc.o adouble.o \
 	fov_offset_forward.o revolve.o advector.o adouble_tl.o \
 	param.o externfcts2.o
 
-FPIC =
-ifneq ($(OS),Windows_NT)
-  FPIC = -fPIC
-endif
+LIB = ../adolc.a
+
+.SUFFIXES: .c .cpp .o
+
+.c.o:
+	$(CC) $(CFLAGS) $(CPICFLAGS) $(HEADERS) $(ADOLC_CFLAGS) -c $<
+
+.cpp.o:
+	$(CXX) $(CXXFLAGS) $(CXXPICFLAGS) $(HEADERS) $(ADOLC_CXXFLAGS) -c $<
 
 library: lib
-
-%.o: %.c
-	@echo CC  $<
-	$(CC) $(CFLAGS) $(HEADERS) $(ADOLC_CFLAGS) $(FPIC) -c $<
-
-%.o: %.cpp
-	@echo CXX $<
-	$(CXX) $(CXXFLAGS) $(HEADERS) $(ADOLC_CXXFLAGS) $(FPIC) -c $<
-
-LIB = ../adolc.a
 
 lib: $(LIB)
 

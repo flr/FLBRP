@@ -183,6 +183,7 @@
 *                                                                    *
 *--------------------------------------------------------------------*/
 
+#include <R_ext/Print.h>
 #include <adolc/revolve.h>
 #include "taping_p.h"
 
@@ -200,12 +201,12 @@ int numforw(int steps, int snaps) {
     int reps, range, num;
 
     if (snaps < 1) {
-        printf(" error occurs in numforw: snaps < 1\n");
+        Rprintf(" error occurs in numforw: snaps < 1\n");
         return -1;
     }
     if (snaps > ADOLC_CHECKUP) {
-        printf(" number of snaps=%d exceeds ADOLC_CHECKUP \n",snaps);
-        printf(" redefine 'ADOLC_CHECKUP' \n");
+        Rprintf(" number of snaps=%d exceeds ADOLC_CHECKUP \n",snaps);
+        Rprintf(" redefine 'ADOLC_CHECKUP' \n");
         return -1;
     }
     reps = 0;
@@ -214,10 +215,10 @@ int numforw(int steps, int snaps) {
         reps += 1;
         range = range*(reps + snaps)/reps;
     }
-    printf("range =  %d \n",range);
+    Rprintf("range =  %d \n",range);
     if (reps > ADOLC_REPSUP) {
-        printf(" number of reps=%d exceeds ADOLC_REPSUP \n",reps);
-        printf(" redefine 'ADOLC_REPSUP' \n");
+        Rprintf(" number of reps=%d exceeds ADOLC_REPSUP \n",reps);
+        Rprintf(" redefine 'ADOLC_REPSUP' \n");
         return -1;
     }
     num = reps * steps - range*reps/(snaps+1);
@@ -230,11 +231,11 @@ double expense(int steps, int snaps) {
     double ratio;
 
     if (snaps < 1) {
-        printf(" error occurs in expense: snaps < 0\n");
+        Rprintf(" error occurs in expense: snaps < 0\n");
         return -1;
     }
     if (steps < 1) {
-        printf(" error occurs in expense: steps < 0\n");
+        Rprintf(" error occurs in expense: steps < 0\n");
         return -1;
     }
     ratio = ((double) numforw(steps,snaps));
@@ -251,7 +252,7 @@ int maxrange(int ss, int tt) {
     double res = 1.0;
 
     if((tt<0) || (ss<0)) {
-        printf("error in MAXRANGE: negative parameter");
+        Rprintf("error in MAXRANGE: negative parameter");
         return -1;
     }
     for(i=1; i<= tt; i++) {
@@ -259,7 +260,7 @@ int maxrange(int ss, int tt) {
         res /= i;
         if (res > MAXINT) {
             ires=MAXINT;
-            printf("warning from MAXRANGE: returned maximal integer %d\n",
+            Rprintf("warning from MAXRANGE: returned maximal integer %d\n",
                     ires);
             return ires;
         }
@@ -324,9 +325,9 @@ enum revolve_action revolve
             if(*check == -1 || *capo==*REVOLVE_NUMBERS.ch ) {
                 *check -= 1;
                 if (*info > 0) {
-                    printf(" \n advances: %5d",REVOLVE_NUMBERS.advances);
-                    printf(" \n takeshots: %4d",REVOLVE_NUMBERS.takeshots);
-                    printf(" \n commands: %5d \n",REVOLVE_NUMBERS.commands);
+                    Rprintf(" \n advances: %5d",REVOLVE_NUMBERS.advances);
+                    Rprintf(" \n takeshots: %4d",REVOLVE_NUMBERS.takeshots);
+                    Rprintf(" \n commands: %5d \n",REVOLVE_NUMBERS.commands);
                 }
                 return revolve_terminate;
             } else {
@@ -373,9 +374,9 @@ enum revolve_action revolve
                             *info = 12;
                             return revolve_error;
                         }
-                        printf(" prediction of needed forward steps: %8d => "
+                        Rprintf(" prediction of needed forward steps: %8d => "
                                 "\n",num);
-                        printf(" slowdown factor: %8.4f \n\n",
+                        Rprintf(" slowdown factor: %8.4f \n\n",
                                 ((double) num)/(*fine-*capo));
                     }
                 }

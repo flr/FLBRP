@@ -12,6 +12,7 @@
  
 ---------------------------------------------------------------------------*/
 
+#include <R_ext/Print.h>
 #include "oplate.h"
 #include "taping_p.h"
 #include <adolc/adalloc.h>
@@ -273,28 +274,28 @@ void revolve_for(CpInfos *cpInfos) {
 
 int cp_fos_forward (int n, double *dp_x, double *dp_X,
                     int m, double *dp_y, double *dp_Y) {
-    printf("WARNING: Checkpointing algorithm not "
+    Rprintf("WARNING: Checkpointing algorithm not "
            "implemented for the fos_forward mode!\n");
     return 0;
 }
 
 int cp_fov_forward (int n, double *dp_x, int p, double **dpp_X,
                     int m, double *dp_y, double **dpp_Y) {
-    printf("WARNING: Checkpointing algorithm not "
+    Rprintf("WARNING: Checkpointing algorithm not "
            "implemented for the fov_forward mode!\n");
     return 0;
 }
 
 int cp_hos_forward (int n, double *dp_x, int d, double **dpp_X,
                     int m, double *dp_y, double **dpp_Y) {
-    printf("WARNING: Checkpointing algorithm not "
+    Rprintf("WARNING: Checkpointing algorithm not "
            "implemented for the hos_forward mode!\n");
     return 0;
 }
 
 int cp_hov_forward (int n, double *dp_x, int d, int p, double ***dppp_X,
                     int m, double *dp_y, double ***dppp_Y) {
-    printf("WARNING: Checkpointing algorithm not "
+    Rprintf("WARNING: Checkpointing algorithm not "
            "implemented for the hov_forward mode!\n");
     return 0;
 }
@@ -501,14 +502,14 @@ int cp_fov_reverse (int m, int p, double **dpp_U, int n, double **dpp_Z, double 
 }
 
 int cp_hos_reverse (int m, double *dp_U, int n, int d,  double **dpp_Z) {
-    printf("WARNING: Checkpointing algorithm not "
+    Rprintf("WARNING: Checkpointing algorithm not "
            "implemented for the hos_reverse mode!\n");
     return 0;
 }
 
 int cp_hov_reverse (int m, int p, double **dpp_U, int n, int d, double ***dppp_Z,
                     short **spp_nz) {
-    printf("WARNING: Checkpointing algorithm not "
+    Rprintf("WARNING: Checkpointing algorithm not "
            "implemented for the hov_reverse mode!\n");
     return 0;
 }
@@ -594,29 +595,29 @@ void cp_taping(CpInfos *cpInfos) {
 void revolveError (CpInfos *cpInfos) {
     switch(cpInfos->info) {
         case 10:
-            printf("   Number of checkpoints stored exceeds "
+            Rprintf("   Number of checkpoints stored exceeds "
                    "checkup!\n   Increase constant 'checkup' "
                    "and recompile!\n");
             break;
         case 11:
-            printf("   Number of checkpoints stored = %d exceeds "
+            Rprintf("   Number of checkpoints stored = %d exceeds "
                    "snaps = %d!\n   Ensure 'snaps' > 0 and increase "
                    "initial 'fine'!\n", cpInfos->check+1,
                    cpInfos->checkpoints);
             break;
         case 12:
-            printf("   Error occurred in numforw!\n");
+            Rprintf("   Error occurred in numforw!\n");
             break;
         case 13:
-            printf("   Enhancement of 'fine', 'snaps' checkpoints "
+            Rprintf("   Enhancement of 'fine', 'snaps' checkpoints "
                    "stored!\n   Increase 'snaps'!\n");
             break;
         case 14:
-            printf("   Number of snaps exceeds checkup!\n   Increase "
+            Rprintf("   Number of snaps exceeds checkup!\n   Increase "
                    "constant 'checkup' and recompile!\n");
             break;
         case 15:
-            printf("   Number of reps exceeds repsup!\n   Increase "
+            Rprintf("   Number of reps exceeds repsup!\n   Increase "
                    "constant 'repsup' and recompile!\n");
             break;
     }

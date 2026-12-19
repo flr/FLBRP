@@ -16,7 +16,7 @@ $(SHLIB): sublibs $(OBJECTS)
 
 sublibs: subclean
 	@for d in $(SUBDIRS); do \
-	  (cd $${d} && $(MAKE) library) || exit 1; \
+	  (cd $${d} && $(MAKE) library CC="$(CC)" CXX="$(CXX)" CFLAGS="$(CFLAGS)" CXXFLAGS="$(CXXFLAGS)" CPICFLAGS="$(CPICFLAGS)" CXXPICFLAGS="$(CXXPICFLAGS)" AR="$(AR)" R_INCLUDE_DIR="$(R_INCLUDE_DIR)") || exit 1; \
 	done
 
 clean: subclean

@@ -21,6 +21,7 @@
 
 ----------------------------------------------------------------------------*/
 
+#include <R_ext/Print.h>
 #include <adolc/adtl.h>
 #include <cmath>
 #include <iostream>
@@ -64,7 +65,7 @@ istream& operator >> ( istream& in, adouble& a) {
 	in >> num;
 	if (num>adouble::numDir)
 	{
-	    cout << "ADOL-C error: to many directions in input\n";
+	    REprintf("ADOL-C error: to many directions in input\n");
 	    adolc_exit(-1,"",__func__,__FILE__,__LINE__);
 	}
 	do in >> c;

@@ -988,7 +988,7 @@ void trace_off(int flag) {
     ADOLC_CURRENT_TAPE_INFOS.pTapeInfos.keepTape = flag;
     keep_stock();         /* copy remaining live variables + trace_flag = 0 */
     stop_trace(flag);
-    cout.flush();
+    /* cout.flush() removed: R CMD check forbids std::cout (R console is not C++ stdout) */
     ADOLC_CURRENT_TAPE_INFOS.tapingComplete = 1;
     ADOLC_CURRENT_TAPE_INFOS.workMode = ADOLC_NO_MODE;
     releaseTape();

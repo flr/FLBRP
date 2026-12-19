@@ -250,7 +250,7 @@ char *createFileName(short tapeID, int tapeType) {
     ++numberStringLength;
     numberString = malloc(sizeof(char) * (numberStringLength + 1));
     if (numberString == NULL) fail(ADOLC_MALLOC_FAILED);
-    sprintf(numberString, "%d", tapeID);
+    snprintf(numberString, numberStringLength + 1, "%d", tapeID);
 #if defined(_OPENMP)
     /* determine length of the thread number string */
     if (ADOLC_GLOBAL_TAPE_VARS.inParallelRegion == 1) {
@@ -263,7 +263,7 @@ char *createFileName(short tapeID, int tapeType) {
         threadNumberString =
             malloc(sizeof(char) * (threadNumberStringLength + 2));
         if (threadNumberString == NULL) fail(ADOLC_MALLOC_FAILED);
-        sprintf(threadNumberString, "%d", threadNumber);
+        snprintf(threadNumberString, threadNumberStringLength + 2, "%d", threadNumber);
         threadNumberString[threadNumberStringLength] = '_';
         ++threadNumberStringLength;
         threadNumberString[threadNumberStringLength] = 0;
