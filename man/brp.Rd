@@ -78,6 +78,4 @@ plot(ple4brp, panels=1:3, ncol=1)
 }
 \seealso{
 \link{FLBRP}
-
-\link{FLBRP}
 }

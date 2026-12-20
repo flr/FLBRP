@@ -29,7 +29,7 @@ sr(ple4brp) <- sr(ple4brp, model='segreg')
 refpts(segRef(ple4brp))
 }
 \seealso{
-\linkS4class{FLBRP} \code{\link[FLCore:SRModels]{FLCore::segreg()}}
+\link[=FLBRP-class]{FLBRP} \code{\link[FLCore:segreg]{FLCore::segreg()}}
 }
 \author{
 The FLR Team
