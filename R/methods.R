@@ -303,8 +303,8 @@ setMethod('ssb', signature(object='FLBRP'),
 
     # CALL .biomass with mat as sel
     return(FLCore:::.biomass(n=stock.n(object), wt=flq %=% stock.wt(object),
-      h=flq %=% harvest(object), m=flq %=% m(object),
-      ph=flq %=% harvest.spwn(object), pm=flq %=% m.spwn(object),
+      h=flq, m=flq %=% m(object),
+      hs=flq %=% harvest.spwn(object), ms=flq %=% m.spwn(object),
       sel=flq %=% mat(object), byage=byage))
   }
 )# }}}
